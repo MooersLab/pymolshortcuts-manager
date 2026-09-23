@@ -5,10 +5,8 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Tests](https://img.shields.io/badge/Tests-295%20passed-brightgreen)
 
-A PyQt-based plugin for managing, searching, and executing [PyMOL shortcuts](https://github.com/MooersLab/pymolshortcuts) directly inside the PyMOL molecular-graphics application, but for now, use the `pymolshortcuts.py` included here.
+A PyQt5-based plugin for managing, searching, and executing [PyMOL shortcuts](https://github.com/MooersLab/pymolshortcuts) within the PyMOL molecular graphics application; for now, use the `pymolshortcuts.py` included here.
 The plugin integrates an AI assistant powered by a lightweight Retrieval-Augmented Generation (RAG) engine that answers questions about shortcuts in natural language.
-
-
 
 ## Table of Contents
 
@@ -31,30 +29,31 @@ The plugin integrates an AI assistant powered by a lightweight Retrieval-Augment
 - [Licenses](#licenses)
 - [Funding](#sources-of-funding)
 
-## Upcoming live presentations
+## Past presentations
 
-I will be presenting a 45-minute tutorial on this software at the Software Fayre, which runs in parallel with the triennial Congress of the International Union of Crystallography, at 11:15 AM on August 13, 2026, in Room 220 of the congress center in Calgary, Alberta.
-See the [meeting website](http://www.cryst.chem.uu.nl/lutz/thursday.html).
+I presented a 45-minute tutorial on this software at the Software Fayre at the triennial Congress of the International Union of Crystallography, at 11:15 AM on August 13, 2026, in Room 220 of the Congress center in Calgary, Alberta.
+See the [meeting website](http://www.cryst.chem.uu.nl/lutz/thursday.html). 
+The slides are found [here](https://github.com/MooersLab/SoftwareFayre2026).
 
 ## Features
 
 - Searchable shortcut table with click-to-execute functionality and sortable columns.
 - AI Assistant with RAG-based retrieval over the shortcuts file, supporting five LLM providers (Claude, OpenAI, Ollama, Gemini, and custom OpenAI-compatible endpoints).
-- RAG timing statistics are displayed during indexing so users can profile embedding and chunking performance.
+- RAG timing statistics are displayed during indexing, so users can profile embedding and chunking performance.
 - Tutorial tab with seven step-by-step walkthroughs that run shortcut commands directly in PyMOL.
-- Citation tab with ready-to-copy BibTeX and EndNote entries.
 - History and Favorites tabs with persistent storage across sessions.
-- Add Shortcut tab for authoring new shortcuts and submitting them as pull requests to GitHub
-- Settings tab backed by QSettings for cross-session preference persistence
-- Bundled shortcuts load automatically on first launch, so a new user does not need to visit the Installation tab. The plugin uses the copy that ships with it, downloading and caching it once to `~/.pymolshortcuts/pymolshortcuts.py` when the plugin was installed as a single file. A single `use_bundled_default` setting turns this off.
+- *Add Shortcut* tab for authoring new shortcuts and submitting them as pull requests to GitHub.
+- *Settings* tab backed by QSettings for cross-session preference persistence.
+- Bundled shortcuts load automatically on first launch, so a new user does not need to visit the *Installation * tab. The plugin uses the copy that ships with it, downloading and caching it once to `~/.pymolshortcuts/pymolshortcuts.py` when the plugin was installed as a single file. A single `use_bundled_default` setting turns this off.
 - Automatic shortcuts discovery on plugin startup: checks the module-level auto-load path, then QSettings, then the bundled copy, then well-known filesystem locations (`~/.pymol/startup`, PyMOL startup directories).
-- The Installation tab persists the shortcuts file path to QSettings on every successful install, so the Shortcuts tab is pre-populated on subsequent plugin opens without requiring reinstallation.
-- Agentic AI tab that wires a coding harness (Claude Code, Pi, or any CLI agent) to the shortcut library, so a new shortcut can be generated, validated, and documented without leaving PyMOL.
+- The *Installation* tab persists the shortcuts file path to QSettings on every successful install, so the *Shortcuts* tab is pre-populated on subsequent plugin opens without requiring reinstallation.
+- *Agentic AI* tab that wires a coding harness (Claude Code, Pi, or any CLI agent) to the shortcut library, so a new shortcut can be generated, validated, and documented without leaving PyMOL.
 - Three-tier validation of generated shortcuts: a static check against the docstring contract, the generated pytest module, and an optional run inside the live PyMOL session behind a confirmation dialog.
 - Skill discovery across the bundled `skills/` directory, the working directory, and `~/.claude/skills`, with two first-party skills shipped in the repository.
 - A companion MCP server that exposes the shortcut library, the validator, the test runner, and the live session as Model Context Protocol tools, so an external harness can drive the plugin.
 - Cross-platform support for macOS, Linux, and Windows, with automated `psico` dependency installation.
 - Command-line launchers `scg` and `psm` in `pymolshortcuts.py` reopen the Shortcuts Manager GUI from the PyMOL prompt, so you do not need to return to the Plugin menu.
+- *Citation* tab with ready-to-copy BibTeX and EndNote entries.
 
 
 ## Plugin Components
@@ -70,7 +69,7 @@ Tags follow the hybrid model described under [Tags](#tags): canonical tags live 
 
 ### Add Shortcut tab
 
-Interface for building your own shortcuts and sharing them by pushing to GitHub.
+Interface for building your own shortcuts and sharing them by pushing them to GitHub.
 
 ![Add Shortcuts Tab](./docs/images/AddShortcut.png)
 
@@ -83,9 +82,9 @@ Embed the current shortcuts and query your favorite LLM about them.
 ### Agentic AI tab
 
 Wire a coding harness to the plugin and build new shortcuts with it. 
-The AI Assistant tab answers questions about existing shortcuts; this tab writes shortcuts that don't exist yet. 
+The AI Assistant tab answers questions about existing shortcuts; this tab creates shortcuts that do not yet exist. 
 Four panes cover the workflow: 
-`Harnes` pane configures and tests the agent, 
+`Harness` pane configures and tests the agent, 
 `Workbench` pane runs the generate, test, and document loop, 
 `Skills` pane selects which SKILL.md files a run may use, and 
 `Runs` pane keeps a record of past runs.
@@ -119,7 +118,7 @@ Painlessly copy citation information.
 ### Settings tab
 ![Settings Tab](./docs/images/Settings.png)
 
-Settings include setting the path to the pymolshortcuts.py file when it is not in the standard location.
+The *Settings* tab includes an option to set the path to the pymolshortcuts.py file when it is not in the standard location.
 
 ### Links tab
 
@@ -133,8 +132,8 @@ The default shortcuts are automatically loaded on the first startup, so there is
 This tab is for installing customized versions of the shortcuts file.
 It is also used to install some additional features.
 
-The installation menu for installing pymolshortcuts.py, the psico module, and pyqtdarktheme.
-The theme can be changed in the Settings menu.
+The installation menu is for installing pymolshortcuts.py, the psico module, and pyqtdarktheme.
+The theme can be changed in the *Settings* menu.
 The default classic theme is actually the most suitable.
 The other two themes do not show a strong contrast in some text boxes.
 The font size can also be increased to 24 points.
@@ -194,7 +193,7 @@ Copy-Item pymolshortcuts_manager.py "$env:APPDATA\PyMOL\startup\"
 
 ### Method 4: `.pymolrc` auto-run
 
-Add the following line to your `~/.pymolrc` file (create it if it does not exist):
+Add the following line to your `~/.pymolrc` file (create the .pymolrc file if it does not exist). Note that the name of the pymolrc file is platform-dependent. It may be safest to create the pymolrc file in PyMOL by using the Edit pull-down menu.:
 
 ```python
 run ~/path/to/pymolshortcuts_manager.py
@@ -202,8 +201,8 @@ run ~/path/to/pymolshortcuts_manager.py
 
 ### Persisting the shortcuts file between sessions
 
-The plugin now **automatically persists** the shortcuts file path every time you install shortcuts through the Installation tab.  
-On subsequent opening of the plugin, the Shortcuts tab is pre-populated immediately — no reinstallation required.
+The plugin now **automatically persists** the shortcuts file path every time you install shortcuts through the *Installation* tab.  
+On subsequent opening of the plugin, the *Shortcuts* tab is pre-populated immediately — no reinstallation required.
 
 The resolution order when the plugin opens is:
 
@@ -261,14 +260,14 @@ The plugin dialog contains eleven tabs organized by workflow:
 
 ## Tags
 
-Each shortcut carries a set of tags that group it with related shortcuts, so you can pull up every rendering shortcut or every web-search shortcut at once rather than scrolling through the whole table.
+Each shortcut carries a set of tags that group it with related shortcuts, so you can pull up all rendering shortcuts or all web-search shortcuts at once rather than scrolling through the whole table.
 
 Tags use a hybrid storage model. 
 The canonical tags live in a `TAGS:` section in each shortcut docstring in `pymolshortcuts.py`, placed immediately after the `DESCRIPTION:` section, so the tags travel with the library and reach the MCP server and the retrieval engine. 
 A per-user overlay in `~/.pymolshortcuts/tags.json` records local additions and removals layered on top of the docstring tags, so you can retag without rewriting the shared file.
 The effective tag set for a shortcut is the docstring tags, plus the overlay additions, minus the overlay removals.
 
-Tags come from a controlled vocabulary seeded from the comment banners in the library, such as `web-search`, `molecular-graphics`, `rendering`, `coloring`, and `electron-density`. The Tags field in the Shortcuts tab offers the vocabulary as autocomplete, and strict mode, on by default, warns when you save a tag that is not in the vocabulary. The Settings tab chooses whether Save Tags writes to the shortcuts file or to the overlay. When it writes to the file, a timestamped backup is written first, and a confirmation dialog names the backup path.
+Tags come from a controlled vocabulary seeded from the comment banners in the library, such as `web-search`, `molecular-graphics`, `rendering`, `coloring`, and `electron-density`. The Tags field in the Shortcuts tab offers the vocabulary as autocomplete, and strict mode, on by default, warns when you save a tag that is not in the vocabulary. The Settings tab chooses whether Save Tags writes to the shortcuts file or to the overlay. When it writes to the file, it first writes a timestamped backup, and a confirmation dialog then displays the backup path.
 
 The `TAGS:` section is a comma-separated line of lowercase tokens, with a hyphen for multi-word tags:
 
@@ -305,7 +304,7 @@ Each tutorial includes explanatory text, the shortcut commands involved, and a *
 
 ## AI Assistant
 
-The AI Assistant tab implements a lightweight RAG pipeline to ground answers in the actual content of `pymolshortcuts.py`.
+The *AI Assistant* tab implements a lightweight RAG pipeline to ground answers in the actual content of `pymolshortcuts.py`.
 
 ### How RAG works in this plugin
 
@@ -347,61 +346,45 @@ the plugin.
 | Pi | `pi -p "<prompt>"` by default, or `pi --mode json -p` for a JSON event stream, or `pi --mode rpc` with a JSON-RPC request written to stdin. Every run passes `--no-session`, so a failed experiment cannot poison the next one through a resumed session |
 | Generic CLI | Any other agent, driven through an argv template with the placeholders `%EXE%`, `%PROMPT%`, `%CWD%`, `%SKILLS%`, `%OUTDIR%`, and `%MODEL%` |
 
-Every command-line string for a harness lives inside one `run_argv` method, so
-a renamed vendor flag is a one-method change.
+Every command-line string for a harness lives inside one `run_argv` method, so a renamed vendor flag is a one-method change.
 
-The harness runs on a worker thread. Every other long operation in this plugin
-runs on the GUI thread, which is adequate for a ten-second install and useless
-for an agent run that lasts minutes, because PyMOL would appear frozen for the
-whole run.
+The harness runs on a worker thread.
+Every other long operation in this plugin runs on the GUI thread, which is adequate for a ten-second install and useless for an agent run that lasts minutes, because PyMOL would appear frozen for the whole run.
 
 ### The generate, test, and document loop
 
-State a goal and a shortcut name in the **Workbench** pane, then work through
-The three-stage buttons. Before the generated prompt is sent, the tab asks the
-AI Assistant's retrieval engine for the three existing shortcuts most similar
-to your goal and pastes them into the prompt as style examples because three real shortcuts teach house style better than a paragraph of instructions.
+State a goal and a shortcut name in the **Workbench** pane, then work through the three-stage buttons. 
+Before the generated prompt is sent, the tab asks the AI Assistant's retrieval engine for the three existing shortcuts most similar to your goal and pastes them into the prompt as style examples because three real shortcuts teach the style better than a paragraph of instructions.
 
 Validation runs in three tiers, cheapest first.
 
-1. **Static.** The candidate is parsed with `ast`. It must define exactly one
-   top-level function of the requested name, carry a docstring that round-trips
-   through `ShortcutsParser`, fill the `DESCRIPTION`, `USAGE`, `EXAMPLE`, and
-   `PYTHON CODE` sections, register itself with `cmd.extend`, and contain no
-   banned call. This tier needs neither PyMOL nor a subprocess.
-2. **Generated tests.** The harness writes a pytest module that mocks PyMOL, and the tab runs it in a subprocess.
-3. **Live.** The candidate runs inside your PyMOL session against a reference
-   structure, `1lw9` by default. This tier executes model-written code in your
-   own session, so it is gated behind a dialog that shows the code, and the
-   static tier must pass first. The confirmation defaults to on in Settings.
+1. **Static.** The candidate is parsed with `ast`. It must define exactly one top-level function of the requested name, carry a docstring that round-trips through `ShortcutsParser`, fill the `DESCRIPTION`, `USAGE`, `EXAMPLE`, and `PYTHON CODE` sections, register itself with `cmd.extend`, and contain no banned call. T
+This tier needs neither PyMOL nor a subprocess.
+3. **Generated tests.** The harness writes a pytest module that mocks PyMOL, and the tab runs it in a subprocess.
+4. **Live.** The candidate runs inside your PyMOL session against a reference structure, `1lw9` by default.
+   This tier executes model-written code in your own session, so it is gated behind a dialog that shows the code, and the
+   static tier must pass first.
+   The confirmation defaults to `on` in Settings.
 
-When a tier fails, **Fix and Retry** feeds the failure text back through the
-review template. The loop stops after three attempts because an agent that cannot fix a problem in three tries needs a human to restate the goal.
+When a tier fails, **Fix and Retry** feeds the failure text back through the review template. 
+The loop stops after three attempts because an agent that cannot fix a problem in three tries needs a human to restate the goal.
 
 ### Getting the shortcut into your library
 
 Three exits, none of them automatic.
 
-- **Send to Add Shortcut Tab** fills the existing authoring form from the
-  parsed candidate, so the existing pull-request path applies unchanged.
-- **Append to Shortcuts File** writes a timestamped backup, appends the code,
-  and refreshes the Shortcuts table. It refuses a candidate that fails the
-  static tier.
+- **Send to Add Shortcut Tab** fills the existing authoring form from the parsed candidate, so the existing pull-request path applies unchanged.
+- **Append to Shortcuts File** writes a timestamped backup, appends the code, and refreshes the Shortcuts table. It refuses a candidate that fails the static tier.
 - **Open Run Directory** leaves everything in the scratch directory.
 
 ### Skills
 
 The **Skills** pane scans the bundled `skills/` directory, the working directory's `.claude/skills`, and `~/.claude/skills`, and lists every `SKILL.md` it finds. Tick the skills a run may use. A harness with no skill mechanism receives the full text of each ticked skill inlined into the prompt.
 
-Two first-party skills ship in this repository: `pymol-shortcuts-author`
-encodes the docstring contract, and `pymol-shortcuts-test` encodes the mock
-architecture a generated test must follow. **Install Selected Skill** copies
-them into `~/.claude/skills`.
+Two first-party skills ship in this repository: `pymol-shortcuts-author` encodes the docstring contract, and `pymol-shortcuts-test` encodes the mock architecture a generated test must follow. **Install Selected Skill** copies them into `~/.claude/skills`.
 
-The ChatMol
-[pymol-visualization skill](https://github.com/ChatMol/ChatMol/tree/main/pymol_skill)
-is detected rather than bundled, because a bundled copy would drift from the
-original. Click **Check for pymol-visualization** to confirm it is installed.
+The ChatMol [pymol-visualization skill](https://github.com/ChatMol/ChatMol/tree/main/pymol_skill) is detected rather than bundled, because a bundled copy would drift from the original. 
+Click **Check for pymol-visualization** to confirm it is installed.
 
 
 ## MCP server
@@ -438,8 +421,7 @@ Inside PyMOL, run the file and call `pymolshortcuts_mcp_serve()` to expose the l
 | `agent_runs` | Read the run log the Agentic AI tab writes |
 
 Two tools change state outside the scratch directory. `append_shortcut` always writes a backup first and refuses a candidate that fails the static tier.
-`run_in_pymol` is refused unless the server runs inside PyMOL **and** its
-environment sets `PYMOLSHORTCUTS_MCP_ALLOW_LIVE=1` because an agent should not be able to talk the server into running its own code.
+`run_in_pymol` is refused unless the server runs inside PyMOL **and** its environment sets `PYMOLSHORTCUTS_MCP_ALLOW_LIVE=1` because an agent should not be able to talk the server into running its own code.
 
 
 ## Testing
@@ -657,22 +639,17 @@ Contributions are welcome.  To get started:
 
 ## Licenses
 
-This repository carries two licenses because software and figures serve different purposes for a reader.
+This repository carries two licenses because software and figures serve different purposes for readers.
 
 The software is licensed under the [MIT License](LICENSE). That covers
 `pymolshortcuts_manager.py`, `pymolshortcuts_mcp.py`, the test suite, the
 Makefile, and the bundled skills.
 
 The screenshots in [`docs/images/`](docs/images/) are licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may reuse
-any of them in a paper, a talk, a course pack, a textbook, or a grant
-application, including a commercial one, provided that you credit the
-source, link the license, and say whether you changed the image. The
-notice, the suggested attribution wording, and the scope are in
-[`docs/images/LICENSE`](docs/images/LICENSE), and the full legal code is
-vendored at the repository root as `LICENSE-CC-BY-4.0.txt`. That file is
-produced by `make cc-license`, which downloads the text from Creative
-Commons rather than transcribing it.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 
+You may reuse any of them in a paper, a talk, a course pack, a textbook, or a grant application, including a commercial one, provided that you credit the source, link the license, and say whether you changed the image. 
+The notice, the suggested attribution wording, and the scope are in [`docs/images/LICENSE`](docs/images/LICENSE), and the full legal code is vendored at the repository root as `LICENSE-CC-BY-4.0.txt`. 
+That file is produced by `make cc-license`, which downloads the text from Creative Commons rather than transcribing it.
 
 Suggested attribution for an unmodified screenshot:
 
