@@ -59,6 +59,19 @@ See the [meeting website](http://www.cryst.chem.uu.nl/lutz/thursday.html).
 
 ## Plugin Components
 
+Each tab is shown below as a screenshot and as a short animation.
+The animations were recorded from the plugin itself by `tools/make_readme_gifs.py`, which drives the real dialog and a headless PyMOL session on Linux.
+The mouse pointer, the title bars, and the caption strip were drawn in by that script.
+Run `make gifs` to regenerate the animations after a change to the interface.
+
+### The plugin in operation
+
+Search for a shortcut, select it, and run it.
+The molecule in the viewer changes, and the run is logged on the History tab.
+The left panel shows the ray-traced PyMOL view and the commands that the plugin sent to PyMOL.
+
+![Animation of the plugin in operation: searching for the AO and BW shortcuts and running them in PyMOL](./docs/images/Operation.gif)
+
 ### Shortcuts tab
 
 Every shortcut carries a set of tags. 
@@ -68,17 +81,29 @@ Tags follow the hybrid model described under [Tags](#tags): canonical tags live 
 
 ![Shortcuts Tab](./docs/images/Shortcuts.png)
 
+Filter by text or by tag, read the documentation for a shortcut, star it, run it, or send its PML code to the prompt.
+
+![Animation of the Shortcuts tab: filtering, selecting, starring, and running a shortcut](./docs/images/Shortcuts.gif)
+
 ### Add Shortcut tab
 
 Interface for building your own shortcuts and sharing them by pushing to GitHub.
 
 ![Add Shortcuts Tab](./docs/images/AddShortcut.png)
 
+Fill in the form, then preview the generated code before you submit a pull request.
+
+![Animation of the Add Shortcut tab: filling in the form and previewing the generated code](./docs/images/AddShortcut.gif)
+
 ### AI assistant tab
 
 Embed the current shortcuts and query your favorite LLM about them.
 
 ![AI Assistant Tab](./docs/images/AIAssistant.png)
+
+Choose a provider, index the shortcuts, and type a question. The animation stops before the question is sent because that step requires an API key.
+
+![Animation of the AI Assistant tab: choosing a provider, indexing the shortcuts, and typing a question](./docs/images/AIAssistant.gif)
 
 ### Agentic AI tab
 
@@ -92,11 +117,19 @@ Four panes cover the workflow:
 
 ![Agentic AI Tab](./docs/images/AgenticAI.png)
 
+A tour of the four panes. No harness is run in the animation.
+
+![Animation of the Agentic AI tab: the Harness, Workbench, Skills, and Runs panes](./docs/images/AgenticAI.gif)
+
 ### History tab
 
 Track your work.
 
 ![History Tab](./docs/images/History.png)
+
+Double-click an entry to run that shortcut again.
+
+![Animation of the History tab: running a logged shortcut again](./docs/images/History.gif)
 
 ### Favorites tab
 
@@ -104,20 +137,32 @@ Store frequently used shortcuts for fast access.
 
 ![Favorites Tab](./docs/images/Favorites.png)
 
+Assign a category to a favorite, filter by category, and run a favorite.
+
+![Animation of the Favorites tab: setting a category, filtering, and running a favorite](./docs/images/Favorites.gif)
+
 ### Tutorials tab
 
 Some examples to get you started.
 
 ![Tutorial Tab](./docs/images/Tutorial.png)
 
+Select a walkthrough and click Run Example to send its commands to PyMOL.
+
+![Animation of the Tutorial tab: selecting a walkthrough and running its example in PyMOL](./docs/images/Tutorial.gif)
+
 ### Citation tab
 
 ![Citation Tab](./docs/images/Citation.png)
+
+![Animation of the Citation tab: copying the BibTeX and EndNote entries](./docs/images/Citation.gif)
 
 Painlessly copy citation information.
 
 ### Settings tab
 ![Settings Tab](./docs/images/Settings.png)
+
+![Animation of the Settings tab: switching to the dark theme and a larger font](./docs/images/Settings.gif)
 
 Settings include setting the path to the pymolshortcuts.py file when it is not in the standard location.
 
@@ -126,6 +171,10 @@ Settings include setting the path to the pymolshortcuts.py file when it is not i
 Links to related information.
 
 ![Links Tab](./docs/images/Links.png)
+
+Scroll through the list and click a link to open it in your web browser.
+
+![Animation of the Links tab: scrolling through the list of resources](./docs/images/Links.gif)
 
 ### Installation tab
 
@@ -140,6 +189,10 @@ The other two themes do not show a strong contrast in some text boxes.
 The font size can also be increased to 24 points.
 
 ![Installation Tab](./docs/images/Installation.png)
+
+Choose the source of the shortcuts file, then check for the psico and pyqtdarktheme packages.
+
+![Animation of the Installation tab: choosing a shortcuts source and checking for psico and pyqtdarktheme](./docs/images/Installation.gif)
 
 
 ## Requirements
@@ -566,12 +619,15 @@ pymolshortcuts/
 ├── SETUP_GUIDE.md                    # Detailed setup instructions
 ├── requirements.txt                  # Python dependencies
 ├── REUSE.toml                        # Machine-readable license declarations
+├── tools/
+│   ├── tag_shortcuts.py              # Adds TAGS sections to shortcut docstrings
+│   └── make_readme_gifs.py           # Records the animations in docs/images
 ├── docs/
 │   ├── index.rst                     # Read the Docs entry point
 │   ├── conf.py                       # Sphinx configuration
-│   └── images/                       # Screenshots, licensed CC BY 4.0
+│   └── images/                       # Screenshots and animations, licensed CC BY 4.0
 │       ├── LICENSE                   # CC BY 4.0 notice and attribution wording
-│       └── README.md                 # What each screenshot shows
+│       └── README.md                 # What each screenshot and animation shows
 ├── LICENSE                           # MIT license
 └── pymolshortcuts.py                 # The shortcuts file (downloaded separately)
 ```

@@ -1,7 +1,8 @@
-# Screenshots
+# Screenshots and animations
 
-One screenshot per tab of the PyMOL Shortcuts Manager plugin, used by
-`README.md` at the repository root and by `index.rst`.
+One screenshot (PNG) and one animation (GIF) per tab of the PyMOL Shortcuts
+Manager plugin, used by `README.md` at the repository root and by
+`index.rst`. `Operation.gif` shows the plugin beside the PyMOL viewer.
 
 ## License
 
@@ -30,6 +31,24 @@ the license.
 | `Citation.png` | Citation | Ready-to-copy BibTeX and EndNote entries |
 | `Settings.png` | Settings | Cross-session preferences backed by QSettings |
 | `Links.png` | Links | Curated hyperlinks to documentation and related resources |
+
+## Animations
+
+Each tab has a GIF with the same base name as its screenshot, for example
+`Shortcuts.gif`. `Operation.gif` shows a search, two shortcuts run in PyMOL,
+and the resulting History entries.
+
+The GIFs are recorded by `tools/make_readme_gifs.py` (`make gifs`). The
+script drives the real plugin dialog with synthetic mouse and keyboard
+events under the Qt offscreen platform and a headless PyMOL, so the frames
+come from the plugin and not from a mock-up. The mouse pointer, the title
+bars, and the caption strip are drawn by the script. The molecule images in
+`Operation.gif` and `Tutorial.gif` are ray-traced by PyMOL with `cmd.png`.
+The recording runs in a scratch home directory, so your own history,
+favorites, tags, and settings are not touched.
+
+The GIFs were recorded on Linux, so the Installation animation reports a
+Linux system and the widgets have the Qt Fusion look.
 
 ## Adding a screenshot
 
