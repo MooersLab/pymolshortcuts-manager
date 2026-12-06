@@ -20,7 +20,7 @@ TESTS    = test_pymolshortcuts_manager.py
 PYTEST   = python -m pytest
 PYTHON   = python
 
-.PHONY: test verbose quiet coverage single failed lint mcp cc-license clean help
+.PHONY: test verbose quiet coverage single failed lint mcp cc-license gifs clean help
 
 test:
 	$(PYTEST) $(TESTS)
@@ -69,6 +69,11 @@ cc-license:
 	@echo "Wrote LICENSE-CC-BY-4.0.txt. Commit it, then the notice in"
 	@echo "docs/images/LICENSE points at a local copy of the legal code."
 
+# Record the animated GIFs that README.md shows for each tab.
+# Needs PyMOL with PyQt5, Pillow, and psico. See the docstring of the script.
+gifs:
+	python tools/make_readme_gifs.py
+
 clean:
 	rm -rf __pycache__ .pytest_cache htmlcov .coverage
 	find . -name '*.pyc' -delete
@@ -85,5 +90,6 @@ help:
 	@echo "  lint      Lint the plugin and MCP sources"
 	@echo "  mcp       Smoke test the companion MCP server"
 	@echo "  cc-license Download the official CC BY 4.0 legal code"
+	@echo "  gifs      Record the README animations into docs/images"
 	@echo "  clean     Remove caches and bytecode"
 	@echo "  help      Show this message"
