@@ -124,8 +124,6 @@ Double-click an entry to run that shortcut again.
 
 Store frequently used shortcuts for fast access.
 
-![Favorites Tab](./docs/images/Favorites.png)
-
 Assign a category to a favorite, filter by category, and run a favorite.
 
 ![Animation of the Favorites tab: setting a category, filtering, and running a favorite](./docs/images/Favorites.gif)
@@ -133,9 +131,6 @@ Assign a category to a favorite, filter by category, and run a favorite.
 ### Tutorials tab
 
 Some examples to get you started.
-
-![Tutorial Tab](./docs/images/Tutorial.png)
-
 Select a walkthrough and click Run Example to send its commands to PyMOL.
 
 ![Animation of the Tutorial tab: selecting a walkthrough and running its example in PyMOL](./docs/images/Tutorial.gif)
