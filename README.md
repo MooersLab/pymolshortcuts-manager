@@ -78,8 +78,6 @@ The table shows a Tags column, the details panel lists the tags for the selected
 You can edit the tags for the selected shortcut in the Tags field and click Save Tags. 
 Tags follow the hybrid model described under [Tags](#tags): canonical tags live in the `TAGS:` section of each docstring in `pymolshortcuts.py`, and a per-user overlay in `~/.pymolshortcuts/tags.json` records local changes.
 
-![Shortcuts Tab](./docs/images/Shortcuts.png)
-
 Filter by text or by tag, read the documentation for a shortcut, star it, run it, or send its PML code to the prompt.
 
 ![Animation of the Shortcuts tab: filtering, selecting, starring, and running a shortcut](./docs/images/Shortcuts.gif)
@@ -88,33 +86,27 @@ Filter by text or by tag, read the documentation for a shortcut, star it, run it
 
 Interface for building your own shortcuts and sharing them by pushing them to GitHub.
 
-![Add Shortcuts Tab](./docs/images/AddShortcut.png)
-
-Fill in the form, then preview the generated code before you submit a pull request.
+Fill out the form, then preview the generated code before submitting a pull request.
 
 ![Animation of the Add Shortcut tab: filling in the form and previewing the generated code](./docs/images/AddShortcut.gif)
 
 ### AI assistant tab
 
 Embed the current shortcuts and query your favorite LLM about them.
-
-![AI Assistant Tab](./docs/images/AIAssistant.png)
-
-Choose a provider, index the shortcuts, and type a question. The animation stops before the question is sent because that step requires an API key.
+Choose a provider, index the shortcuts, and type a question. 
+The animation stops before the question is sent because that step requires an API key.
 
 ![Animation of the AI Assistant tab: choosing a provider, indexing the shortcuts, and typing a question](./docs/images/AIAssistant.gif)
 
 ### Agentic AI tab
 
-Wire a coding harness to the plugin and build new shortcuts with it. 
+Wire a coding harness to the plugin and build new shortcuts. 
 The AI Assistant tab answers questions about existing shortcuts; this tab creates shortcuts that do not yet exist. 
 Four panes cover the workflow: 
 `Harness` pane configures and tests the agent, 
 `Workbench` pane runs the generate, test, and document loop, 
 `Skills` pane selects which SKILL.md files a run may use, and 
 `Runs` pane keeps a record of past runs.
-
-![Agentic AI Tab](./docs/images/AgenticAI.png)
 
 A tour of the four panes. No harness is run in the animation.
 
@@ -123,8 +115,6 @@ A tour of the four panes. No harness is run in the animation.
 ### History tab
 
 Track your work.
-
-![History Tab](./docs/images/History.png)
 
 Double-click an entry to run that shortcut again.
 
@@ -152,14 +142,11 @@ Select a walkthrough and click Run Example to send its commands to PyMOL.
 
 ### Citation tab
 
-![Citation Tab](./docs/images/Citation.png)
-
 ![Animation of the Citation tab: copying the BibTeX and EndNote entries](./docs/images/Citation.gif)
 
 Painlessly copy citation information.
 
 ### Settings tab
-![Settings Tab](./docs/images/Settings.png)
 
 ![Animation of the Settings tab: switching to the dark theme and a larger font](./docs/images/Settings.gif)
 
@@ -169,23 +156,21 @@ Settings include setting the path to the pymolshortcuts.py file when it is not i
 
 Links to related information.
 
-![Links Tab](./docs/images/Links.png)
-
 Scroll through the list and click a link to open it in your web browser.
 
 ![Animation of the Links tab: scrolling through the list of resources](./docs/images/Links.gif)
 
 ### Installation tab
 
-The default shortcuts are automatically loaded on the first startup, so there is no need to install them separately.
+The default shortcuts load automatically on first startup, so you don't need to install them separately.
 This tab is for installing customized versions of the shortcuts file.
 It is also used to install some additional features.
 
-The installation menu is for installing pymolshortcuts.py, the psico module, and pyqtdarktheme.
-The theme can be changed in the *Settings* menu.
+The installation menu lets you install pymolshortcuts.py, the psico module, and pyqtdarktheme.
+You can change the theme in the *Settings* menu.
 The default classic theme is actually the most suitable.
-The other two themes do not show a strong contrast in some text boxes.
-The font size can also be increased to 24 points.
+The other two themes don't provide strong contrast in some text boxes.
+You can also increase the font size to 24 points.
 
 ![Installation Tab](./docs/images/Installation.png)
 
@@ -288,7 +273,7 @@ in the **Settings** tab.
 ### Reopening the GUI from the PyMOL command line
 
 After the shortcuts file is loaded, you can reopen the Shortcuts Manager GUI at any time by typing `scg` or `psm` at the PyMOL prompt. 
-Both call the plugin's `run_plugin_gui()` launcher, so a trip to the Plugin menu with the mouse cursor is not needed. 
+Both call the plugin's `run_plugin_gui()` launcher, which opens the Plugin menu with the mouse cursor. 
 `scg` stands for shortcut-manager GUI, and `psm` stands for pymolshortcuts-manager. 
 Each locates the loaded manager module before falling back to the common import paths, so it prints a short install hint when the plugin is not yet available.
 
@@ -407,7 +392,7 @@ Every other long operation in this plugin runs on the GUI thread, which is adequ
 ### The generate, test, and document loop
 
 State a goal and a shortcut name in the **Workbench** pane, then work through the three-stage buttons. 
-Before the generated prompt is sent, the tab asks the AI Assistant's retrieval engine for the three existing shortcuts most similar to your goal and pastes them into the prompt as style examples because three real shortcuts teach the style better than a paragraph of instructions.
+Before the generated prompt, the tab asks the AI Assistant's retrieval engine for the three existing shortcuts most similar to your goal and pastes them into the prompt as style examples because three real shortcuts teach the style better than a paragraph of instructions.
 
 Validation runs in three tiers, cheapest first.
 
@@ -685,6 +670,7 @@ Contributions are welcome.  To get started:
 
 | Version  | Date  | Change |
 |:---------|:-------|:------|
+| 0.4.1    | 2026-12-06 | Replaced images in the README.md with GIFs |
 | 0.4.0    | 2026-08-13 | The bundled shortcuts load automatically on first launch, so a novice no longer needs the Installation tab. Added the `use_bundled_default` setting, a one-time silent download that caches the library to `~/.pymolshortcuts/pymolshortcuts.py`, and an active-file status line on the Installation tab. Fixed the Installation-tab text squish by removing hard line breaks from the description labels. |
 | 0.3.1    | 2026-08-09 | Added the `scg` and `psm` command-line launchers to `pymolshortcuts.py`, so the Shortcuts Manager GUI opens from the PyMOL prompt through the plugin's `run_plugin_gui()` launcher. |
 | 0.3.0    | 2026-08-02 | Added tags to every shortcut in `pymolshortcuts.py`. Added a Tags column, a tag filter, and a tag editor to the Shortcuts tab. Added the hybrid `TagStore` overlay, the controlled vocabulary, the `tags/` settings, and `tools/tag_shortcuts.py`. |
