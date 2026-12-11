@@ -1,4 +1,4 @@
-# PyMOL Shortcuts Manager Plugin, Version 0.4.1
+# PyMOL Shortcuts Manager Plugin with AI, Version 0.4.1
 ![Version](https://img.shields.io/static/v1?label=writing-time-spent-heatmap&message=0.4.1&color=brightcolor)
 ![PyMOL](https://img.shields.io/badge/PyMOL-3.x-blue)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-green)
